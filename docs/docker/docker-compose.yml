@@ -1,0 +1,25 @@
+version: '3'
+
+services:
+  tododb:
+    image: "postgres:16"
+    container_name: todo-db
+    restart: unless-stopped
+    ports:
+      - "5433:5432" # For connecting to the database for local management
+    volumes:
+      - todo-postgres:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: todo-dev
+      POSTGRES_PASSWORD: Your password here
+      POSTGRES_DB: tododb
+      PGDATA: /var/lib/postgresql/data/pgdata
+      POSTGRES_HOST_AUTH_METHOD: trust
+    networks:
+      - todo-internal-net
+
+volumes:
+  todo-postgres:
+
+networks:
+  todo-internal-net:
